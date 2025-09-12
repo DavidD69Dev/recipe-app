@@ -3,9 +3,12 @@ import { ENV } from "./config/env.js";
 import { database } from "./config/database.js"
 import { favoritesTable } from "./database/schema.js";
 import { and, eq } from "drizzle-orm";
+import job from "./config/cron.js";
 
 const app = express();
 const PORT = ENV.PORT || 5001;
+
+if (ENV.NODE_ENV === "production") job.start()
 
 app.use(express.json());
 
