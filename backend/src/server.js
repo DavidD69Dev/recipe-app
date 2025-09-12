@@ -5,7 +5,7 @@ import { favoritesTable } from "./database/schema.js";
 import { and, eq } from "drizzle-orm";
 
 const app = express();
-const PORT = ENV.PORT || 3000;
+const PORT = ENV.PORT || 5001;
 
 app.use(express.json());
 
